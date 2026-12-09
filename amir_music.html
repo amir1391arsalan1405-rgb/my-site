@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110c">
+<title>امیر موزیک | Amir Music</title>
+<style>
+:root{--bg:#070b09;--panel:#101914;--panel2:#15221a;--green:#39e879;--muted:#9aaba0;--line:#23352a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#12351f 0,transparent 38%),var(--bg);color:#f2fff5;font-family:Tahoma,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1120px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 24px}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:#07110c;display:grid;place-items:center;font-size:23px;box-shadow:0 0 25px #39e87955}.brand span{color:var(--green)}.top-btn,.upload{background:var(--green);color:#07110c;padding:11px 16px;border-radius:12px;font-weight:800}
+.hero{background:linear-gradient(115deg,#153c25,#0e1c14 65%,#101914);border:1px solid #28563a;border-radius:24px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}.hero h1{font-size:clamp(27px,5vw,44px);margin:0 0 10px}.hero h1 span{color:var(--green)}.hero p{color:#c3d6c8;line-height:1.9;margin:0 0 18px}.hero-icon{font-size:90px;filter:drop-shadow(0 0 24px #39e87955);padding:0 20px}
+.search{display:flex;gap:10px;margin:22px 0}.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:white;outline:none}.search input:focus{border-color:var(--green)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 16px}.tab{white-space:nowrap;background:var(--panel);color:#c7d4cb;padding:10px 15px;border:1px solid var(--line);border-radius:999px}.tab.active{background:var(--green);color:#061009;font-weight:800}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px}.section-head h2{font-size:20px;margin:0}.hint{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:12px;min-width:0;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#398653}.cover{height:135px;border-radius:12px;background:linear-gradient(135deg,#1c5834,#0c1710);display:grid;place-items:center;font-size:42px;color:var(--green);margin-bottom:12px}.card h3{font-size:14px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.artist{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;margin-top:12px}.play,.download{flex:1;border-radius:10px;padding:9px 6px;font-size:12px;font-weight:800}.play{background:var(--green);color:#061009}.download{background:#1d2c22;color:#d8f6e1;border:1px solid #304638}
+.empty{grid-column:1/-1;text-align:center;padding:28px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px;line-height:2}
+.player{position:sticky;bottom:10px;margin:22px 0 8px;background:#142219ed;backdrop-filter:blur(15px);border:1px solid #386347;border-radius:18px;padding:13px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 35px #0008}.player-art{width:45px;height:45px;border-radius:12px;background:#20452c;display:grid;place-items:center;color:var(--green);font-size:22px;flex:none}.now{min-width:0;flex:1}.now strong,.now small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now small{color:var(--muted);margin-top:5px}.player audio{width:min(48%,390px);height:34px;accent-color:var(--green)}
+footer{text-align:center;color:#718078;font-size:12px;padding:24px 0 90px}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;place-items:center;padding:18px}.modal.show{display:grid}.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;width:min(430px,100%)}.modal-box h2{margin-top:0}.modal-box input{width:100%;margin:7px 0 14px;padding:12px;background:#09110c;border:1px solid var(--line);border-radius:10px;color:white}.modal-actions{display:flex;gap:8px}.modal-actions button{flex:1;padding:12px;border-radius:10px}.cancel{background:#25342a;color:white}.notice{font-size:12px;color:var(--muted);line-height:1.8}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-icon{font-size:65px;padding:0}.hero{padding:22px}.player{flex-wrap:wrap}.player audio{width:100%}}
+@media(max-width:420px){.wrap{padding:13px}.brand{font-size:18px}.hero-icon{display:none}.top-btn{padding:10px 12px;font-size:12px}.cover{height:115px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">♫</div><div>امیر <span>موزیک</span></div></div><button class="top-btn" id="openAdd">＋ افزودن آهنگ</button></header>
+<section class="hero"><div><h1>دنیای آهنگ‌ها در <span>امیر موزیک</span></h1><p>آهنگ مورد علاقه‌ات را پیدا کن، آنلاین گوش بده و فایلش را دانلود کن.</p><button class="upload" id="heroAdd">＋ افزودن آهنگ جدید</button></div><div class="hero-icon">♫</div></section>
+<div class="search"><input id="search" type="search" placeholder="جست‌وجوی نام آهنگ یا خواننده..."></div>
+<nav class="tabs"><button class="tab active" data-filter="all">همه آهنگ‌ها</button><button class="tab" data-filter="new">تازه اضافه‌شده</button><button class="tab" data-filter="popular">محبوب‌ها</button></nav>
+<div class="section-head"><h2>🎵 آهنگ‌ها</h2><span class="hint" id="count">۰ آهنگ</span></div>
+<section class="grid" id="grid"><div class="empty">هنوز آهنگی اضافه نشده است.<br>از دکمه «افزودن آهنگ» استفاده کن.</div></section>
+<section class="player"><div class="player-art">♫</div><div class="now"><strong id="nowTitle">هنوز آهنگی پخش نشده</strong><small id="nowArtist">یک آهنگ انتخاب کن</small></div><audio id="audio" controls></audio></section>
+<footer>© امیر موزیک — ساخته‌شده با ❤️<br>فقط آهنگ‌هایی را بارگذاری کن که اجازه انتشار و اشتراک‌گذاری آن‌ها را داری.</footer>
+</div>
+<div class="modal" id="modal"><div class="modal-box"><h2>افزودن آهنگ</h2><label>نام آهنگ</label><input id="songTitle" placeholder="مثلاً آهنگ جدید"><label>نام خواننده</label><input id="songArtist" placeholder="نام خواننده"><label>فایل صوتی</label><input id="songFile" type="file" accept="audio/*"><p class="notice">فایل انتخاب‌شده در همین مرورگر قابل پخش و دانلود است. برای انتشار عمومی سایت، فایل‌ها باید روی فضای میزبانی خودت آپلود شوند.</p><div class="modal-actions"><button class="top-btn" id="saveSong">ذخیره آهنگ</button><button class="cancel" id="closeModal">انصراف</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s), tracks=[]; let filter='all', currentUrl=null;
+const modal=$('#modal'), audio=$('#audio');
+function showModal(){modal.classList.add('show')}function hideModal(){modal.classList.remove('show')}
+$('#openAdd').onclick=showModal;$('#heroAdd').onclick=showModal;$('#closeModal').onclick=hideModal;
+function render(){
+ const q=$('#search').value.trim().toLowerCase();
+ const shown=tracks.filter(t=>(filter==='all'||filter==='new'||filter==='popular')&&(t.title+' '+t.artist).toLowerCase().includes(q));
+ $('#count').textContent=shown.length+' آهنگ';
+ $('#grid').innerHTML=shown.length?'':'<div class="empty">آهنگی پیدا نشد. نام دیگری جست‌وجو کن.</div>';
+ shown.forEach(t=>{
+  const card=document.createElement('article');card.className='card';
+  const cover=document.createElement('div');cover.className='cover';cover.textContent='♫';
+  const h=document.createElement('h3');h.textContent=t.title;
+  const a=document.createElement('div');a.className='artist';a.textContent=t.artist;
+  const acts=document.createElement('div');acts.className='actions';
+  const p=document.createElement('button');p.className='play';p.textContent='▶ پخش';p.onclick=()=>play(t);
+  const d=document.createElement('button');d.className='download';d.textContent='⬇ دانلود';d.onclick=()=>{const x=document.createElement('a');x.href=t.url;x.download=t.fileName;x.click()};
+  acts.append(p,d);card.append(cover,h,a,acts);$('#grid').append(card);
+ });
+}
+function play(t){if(currentUrl){} audio.src=t.url;audio.play().catch(()=>{});$('#nowTitle').textContent=t.title;$('#nowArtist').textContent=t.artist}
+$('#saveSong').onclick=()=>{
+ const file=$('#songFile').files[0],title=$('#songTitle').value.trim(),artist=$('#songArtist').value.trim();
+ if(!file||!title||!artist){alert('نام آهنگ، نام خواننده و فایل صوتی را وارد کن.');return}
+ if(!file.type.startsWith('audio/')){alert('لطفاً یک فایل صوتی انتخاب کن.');return}
+ const url=URL.createObjectURL(file);tracks.unshift({title,artist,url,fileName:file.name});
+ $('#songTitle').value='';$('#songArtist').value='';$('#songFile').value='';hideModal();render();
+};
+$('#search').addEventListener('input',render);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()});
+render();
+</script>
+</body>
+</html>
